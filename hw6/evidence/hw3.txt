@@ -1,0 +1,18 @@
+$ python -m pytest hw3 -v -s
+
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/lzw/DEV/軟體正規/software-normalize/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/lzw/DEV/軟體正規/software-normalize
+configfile: pyproject.toml
+plugins: cov-6.3.0
+collecting ... collected 3 items
+
+hw3/test_walk_points.py::test_walk_points[T1] laps=0, expected=0, result=0
+PASSED
+hw3/test_walk_points.py::test_walk_points[T2] laps=1, expected=1, result=1
+PASSED
+hw3/test_walk_points.py::test_walk_points[T3] laps=4, expected=3, result=3
+PASSED
+
+============================== 3 passed in 0.01s ===============================

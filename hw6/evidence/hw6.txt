@@ -1,0 +1,85 @@
+$ python -m pytest hw6 -v -s
+
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/lzw/DEV/軟體正規/software-normalize/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/lzw/DEV/軟體正規/software-normalize
+configfile: pyproject.toml
+plugins: cov-6.3.0
+collecting ... collected 31 items
+
+hw6/test_input_domain.py::test_combinations[D1] D1: weights=[5], express=False, expected=11, actual=11
+PASSED
+hw6/test_input_domain.py::test_combinations[D2] D2: weights=[5], express=True, expected=26, actual=26
+PASSED
+hw6/test_input_domain.py::test_combinations[D3] D3: weights=[5, 5, 5], express=False, expected=19, actual=19
+PASSED
+hw6/test_input_domain.py::test_combinations[D4] D4: weights=[5, 5, 5], express=True, expected=34, actual=34
+PASSED
+hw6/test_input_domain.py::test_combinations[D5] D5: weights=[6], express=False, expected=17, actual=17
+PASSED
+hw6/test_input_domain.py::test_combinations[D6] D6: weights=[6], express=True, expected=32, actual=32
+PASSED
+hw6/test_input_domain.py::test_combinations[D7] D7: weights=[6, 6, 6], express=False, expected=37, actual=37
+PASSED
+hw6/test_input_domain.py::test_combinations[D8] D8: weights=[6, 6, 6], express=True, expected=52, actual=52
+PASSED
+hw6/test_input_domain.py::test_categories[D1] PASSED
+hw6/test_input_domain.py::test_categories[D8] PASSED
+hw6/test_input_domain.py::test_domain_design PASSED
+hw6/test_mutation.py::test_original[T1] T1: input=[5, 6, 1], express=True, expected=40, actual=40
+PASSED
+hw6/test_mutation.py::test_original[T2] T2: input=[2, 6], express=False, expected=23, actual=23
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M01] M01 T1: expected=40, original=40, mutant=41, killed=True
+M01 T2: expected=23, original=23, mutant=24, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M02] M02 T1: expected=40, original=40, mutant=40, killed=False
+M02 T2: expected=23, original=23, mutant=19, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M03] M03 T1: expected=40, original=40, mutant=38, killed=True
+M03 T2: expected=23, original=23, mutant=11, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M04] M04 T1: expected=40, original=40, mutant=46, killed=True
+M04 T2: expected=23, original=23, mutant=23, killed=False
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M05] M05 T1: expected=40, original=40, mutant=41, killed=True
+M05 T2: expected=23, original=23, mutant=24, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M06] M06 T1: expected=40, original=40, mutant=42, killed=True
+M06 T2: expected=23, original=23, mutant=24, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M07] M07 T1: expected=40, original=40, mutant=44, killed=True
+M07 T2: expected=23, original=23, mutant=23, killed=False
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M08] M08 T1: expected=40, original=40, mutant=25, killed=True
+M08 T2: expected=23, original=23, mutant=38, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M09] M09 T1: expected=40, original=40, mutant=41, killed=True
+M09 T2: expected=23, original=23, mutant=23, killed=False
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M10] M10 T1: expected=40, original=40, mutant=40, killed=False
+M10 T2: expected=23, original=23, mutant=24, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M11] M11 T1: expected=40, original=40, mutant=40, killed=False
+M11 T2: expected=23, original=23, mutant=22, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M12] M12 T1: expected=40, original=40, mutant=44, killed=True
+M12 T2: expected=23, original=23, mutant=23, killed=False
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M13] M13 T1: expected=40, original=40, mutant=39, killed=True
+M13 T2: expected=23, original=23, mutant=23, killed=False
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M14] M14 T1: expected=40, original=40, mutant=48, killed=True
+M14 T2: expected=23, original=23, mutant=23, killed=False
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M15] M15 T1: expected=40, original=40, mutant=0, killed=True
+M15 T2: expected=23, original=23, mutant=0, killed=True
+PASSED
+hw6/test_mutation.py::test_kill_mutant[M16] M16 T1: expected=40, original=40, mutant=41, killed=True
+M16 T2: expected=23, original=23, mutant=24, killed=True
+PASSED
+hw6/test_mutation.py::test_every_statement_mutated_once PASSED
+hw6/test_mutation.py::test_minimum_suite PASSED
+
+============================== 31 passed in 0.06s ==============================

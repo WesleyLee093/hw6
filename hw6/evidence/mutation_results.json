@@ -1,182 +1,530 @@
 [
   {
     "id": "M01",
-    "line": 4,
-    "before": "scaled = y // 10",
-    "after": "scaled = y + 10",
-    "case": [
-      1,
-      10
+    "line": 2,
+    "before": "total = 0",
+    "after": "total = 1",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 1,
-    "original": 1,
-    "mutated": 20,
-    "killed": true,
-    "detected_by_cases": 12
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 41,
+    "killed": true
+  },
+  {
+    "id": "M01",
+    "line": 2,
+    "before": "total = 0",
+    "after": "total = 1",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 24,
+    "killed": true
   },
   {
     "id": "M02",
-    "line": 5,
-    "before": "if x < 0:",
-    "after": "if x <= 0:",
-    "case": [
-      0,
-      10
+    "line": 3,
+    "before": "count = 0",
+    "after": "count = 1",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 0,
-    "original": 0,
-    "mutated": -1,
-    "killed": true,
-    "detected_by_cases": 3
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 40,
+    "killed": false
+  },
+  {
+    "id": "M02",
+    "line": 3,
+    "before": "count = 0",
+    "after": "count = 1",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 19,
+    "killed": true
   },
   {
     "id": "M03",
-    "line": 6,
-    "before": "weight = -1",
-    "after": "weight = -2",
-    "case": [
-      -1,
-      10
+    "line": 4,
+    "before": "for weight in weights:",
+    "after": "for weight in weights[:-1]:",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": -1,
-    "original": -1,
-    "mutated": -2,
-    "killed": true,
-    "detected_by_cases": 3
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 38,
+    "killed": true
+  },
+  {
+    "id": "M03",
+    "line": 4,
+    "before": "for weight in weights:",
+    "after": "for weight in weights[:-1]:",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 11,
+    "killed": true
   },
   {
     "id": "M04",
-    "line": 7,
-    "before": "elif x == 0:",
-    "after": "elif x == 1:",
-    "case": [
-      0,
-      10
+    "line": 5,
+    "before": "if weight > 5:",
+    "after": "if weight >= 5:",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 0,
-    "original": 0,
-    "mutated": 3,
-    "killed": true,
-    "detected_by_cases": 6
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 46,
+    "killed": true
+  },
+  {
+    "id": "M04",
+    "line": 5,
+    "before": "if weight > 5:",
+    "after": "if weight >= 5:",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 23,
+    "killed": false
   },
   {
     "id": "M05",
-    "line": 8,
-    "before": "weight = 0",
-    "after": "weight = 1",
-    "case": [
-      0,
-      10
+    "line": 6,
+    "before": "total += 12",
+    "after": "total += 13",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 0,
-    "original": 0,
-    "mutated": 1,
-    "killed": true,
-    "detected_by_cases": 3
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 41,
+    "killed": true
+  },
+  {
+    "id": "M05",
+    "line": 6,
+    "before": "total += 12",
+    "after": "total += 13",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 24,
+    "killed": true
   },
   {
     "id": "M06",
-    "line": 9,
-    "before": "elif x == 1:",
-    "after": "elif x == 2:",
-    "case": [
-      1,
-      10
+    "line": 8,
+    "before": "total += 6",
+    "after": "total += 7",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 1,
-    "original": 1,
-    "mutated": 3,
-    "killed": true,
-    "detected_by_cases": 6
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 42,
+    "killed": true
+  },
+  {
+    "id": "M06",
+    "line": 8,
+    "before": "total += 6",
+    "after": "total += 7",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 24,
+    "killed": true
   },
   {
     "id": "M07",
-    "line": 10,
-    "before": "weight = 1",
-    "after": "weight = 4",
-    "case": [
-      1,
-      10
+    "line": 9,
+    "before": "count += 1",
+    "after": "count += 0",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 1,
-    "original": 1,
-    "mutated": 4,
-    "killed": true,
-    "detected_by_cases": 3
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 44,
+    "killed": true
+  },
+  {
+    "id": "M07",
+    "line": 9,
+    "before": "count += 1",
+    "after": "count += 0",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 23,
+    "killed": false
   },
   {
     "id": "M08",
-    "line": 11,
-    "before": "elif x == 2:",
-    "after": "elif x > 2:",
-    "case": [
-      2,
-      10
+    "line": 10,
+    "before": "if express:",
+    "after": "if not express:",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 2,
-    "original": 2,
-    "mutated": 3,
-    "killed": true,
-    "detected_by_cases": 6
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 25,
+    "killed": true
+  },
+  {
+    "id": "M08",
+    "line": 10,
+    "before": "if express:",
+    "after": "if not express:",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 38,
+    "killed": true
   },
   {
     "id": "M09",
-    "line": 12,
-    "before": "weight = 2",
-    "after": "weight = 5",
-    "case": [
-      2,
-      10
+    "line": 11,
+    "before": "total += 20",
+    "after": "total += 21",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 2,
-    "original": 2,
-    "mutated": 5,
-    "killed": true,
-    "detected_by_cases": 3
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 41,
+    "killed": true
+  },
+  {
+    "id": "M09",
+    "line": 11,
+    "before": "total += 20",
+    "after": "total += 21",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 23,
+    "killed": false
   },
   {
     "id": "M10",
-    "line": 14,
-    "before": "weight = 3",
-    "after": "weight = 6",
-    "case": [
-      3,
-      10
+    "line": 13,
+    "before": "total += 5",
+    "after": "total += 6",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 3,
-    "original": 3,
-    "mutated": 6,
-    "killed": true,
-    "detected_by_cases": 3
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 40,
+    "killed": false
+  },
+  {
+    "id": "M10",
+    "line": 13,
+    "before": "total += 5",
+    "after": "total += 6",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 24,
+    "killed": true
   },
   {
     "id": "M11",
-    "line": 15,
-    "before": "result = weight * scaled",
-    "after": "result = weight + scaled",
-    "case": [
-      0,
-      10
+    "line": 14,
+    "before": "discount = 0",
+    "after": "discount = 1",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 0,
-    "original": 0,
-    "mutated": 1,
-    "killed": true,
-    "detected_by_cases": 14
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 40,
+    "killed": false
+  },
+  {
+    "id": "M11",
+    "line": 14,
+    "before": "discount = 0",
+    "after": "discount = 1",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 22,
+    "killed": true
   },
   {
     "id": "M12",
-    "line": 16,
-    "before": "return result",
-    "after": "return result + 1",
-    "case": [
-      1,
-      10
+    "line": 15,
+    "before": "if count >= 3:",
+    "after": "if count > 3:",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
     ],
-    "expected_original": 1,
-    "original": 1,
-    "mutated": 2,
-    "killed": true,
-    "detected_by_cases": 15
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 44,
+    "killed": true
+  },
+  {
+    "id": "M12",
+    "line": 15,
+    "before": "if count >= 3:",
+    "after": "if count > 3:",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 23,
+    "killed": false
+  },
+  {
+    "id": "M13",
+    "line": 16,
+    "before": "discount = 4",
+    "after": "discount = 5",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
+    ],
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 39,
+    "killed": true
+  },
+  {
+    "id": "M13",
+    "line": 16,
+    "before": "discount = 4",
+    "after": "discount = 5",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 23,
+    "killed": false
+  },
+  {
+    "id": "M14",
+    "line": 17,
+    "before": "subtotal = total - discount",
+    "after": "subtotal = total + discount",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
+    ],
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 48,
+    "killed": true
+  },
+  {
+    "id": "M14",
+    "line": 17,
+    "before": "subtotal = total - discount",
+    "after": "subtotal = total + discount",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 23,
+    "killed": false
+  },
+  {
+    "id": "M15",
+    "line": 18,
+    "before": "fee = max(subtotal, 0)",
+    "after": "fee = min(subtotal, 0)",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
+    ],
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 0,
+    "killed": true
+  },
+  {
+    "id": "M15",
+    "line": 18,
+    "before": "fee = max(subtotal, 0)",
+    "after": "fee = min(subtotal, 0)",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 0,
+    "killed": true
+  },
+  {
+    "id": "M16",
+    "line": 19,
+    "before": "return fee",
+    "after": "return fee + 1",
+    "case": "T1",
+    "weights": [
+      5,
+      6,
+      1
+    ],
+    "express": true,
+    "expected": 40,
+    "actual": 40,
+    "mutated": 41,
+    "killed": true
+  },
+  {
+    "id": "M16",
+    "line": 19,
+    "before": "return fee",
+    "after": "return fee + 1",
+    "case": "T2",
+    "weights": [
+      2,
+      6
+    ],
+    "express": false,
+    "expected": 23,
+    "actual": 23,
+    "mutated": 24,
+    "killed": true
   }
 ]

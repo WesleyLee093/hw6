@@ -1,59 +1,17 @@
-from itertools import product
-
 import pytest
+from hw6.shipping import shipping_fee
+from hw6.cases import DOMAIN_CASES
 
-from hw6.course import summarize_course
+@pytest.mark.parametrize("ident,weights,express,expected", DOMAIN_CASES, ids=[c[0] for c in DOMAIN_CASES])
+def test_combinations(ident, weights, express, expected):
+    actual = shipping_fee(weights, express)
+    print(f"{ident}: weights={weights}, express={express}, expected={expected}, actual={actual}")
+    assert actual == expected
 
+@pytest.mark.parametrize("ident,weights,express,expected", [DOMAIN_CASES[0], DOMAIN_CASES[7]], ids=["D1", "D8"])
+def test_categories(ident, weights, express, expected):
+    assert shipping_fee(weights, express) == expected
 
-LEVELS = (600, 700, 800)
-MAJORS = ("swe", "cs", "isa", "infs")
-COUNTS = (0, 1, 3)  # 3 is the representative of the >1 partition.
-CATEGORIZATION = (
-    (600, "swe", 3),
-    (700, "cs", 0),
-    (800, "isa", 1),
-    (600, "infs", 3),
-)
-COMBINATORIAL = tuple(product(LEVELS, MAJORS, COUNTS))
-
-
-def check_course(level, major, count):
-    students = ["S001", "S002", "S003"][:count]
-    original = students.copy()
-    expected = {
-        "course_code": f"{dict(swe='SWE', cs='CS', isa='ISA', infs='INFS')[major]}-{level}",
-        "student_count": count,
-        "category": {0: "empty", 1: "single", 3: "multiple"}[count],
-        "students": original,
-    }
-    assert summarize_course(level, major, students) == expected
-    assert students == original
-
-
-@pytest.mark.parametrize(
-    "level,major,count", CATEGORIZATION,
-    ids=[f"CAT{i:02d}" for i in range(1, 5)],
-)
-def test_categorization(level, major, count):
-    check_course(level, major, count)
-
-
-@pytest.mark.parametrize(
-    "level,major,count", COMBINATORIAL,
-    ids=[f"COM{i:02d}-{level}-{major}-{count}"
-         for i, (level, major, count) in enumerate(COMBINATORIAL, 1)],
-)
-def test_combinatorial(level, major, count):
-    check_course(level, major, count)
-
-
-def test_coverage_design():
-    """Check domain coverage separately from line/branch coverage."""
-    assert len(CATEGORIZATION) == 4
-    for column, domain in enumerate((LEVELS, MAJORS, COUNTS)):
-        assert {case[column] for case in CATEGORIZATION} == set(domain)
-    assert len(COMBINATORIAL) == len(set(COMBINATORIAL)) == 36
-    assert set(COMBINATORIAL) == {
-        (level, major, count)
-        for level in LEVELS for major in MAJORS for count in COUNTS
-    }
+def test_domain_design():
+    categories = {(w[0] > 5, len(w) >= 3, e) for _,w,e,_ in DOMAIN_CASES}
+    assert categories == {(a,b,c) for a in (False,True) for b in (False,True) for c in (False,True)}

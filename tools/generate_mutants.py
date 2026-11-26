@@ -1,43 +1,42 @@
-"""Generate 12 first-order mutants, always from the original source."""
+"""Generate first-order mutants: exactly one original statement per file."""
 from pathlib import Path
 import json
-
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "hw6/function_xy.py"
-# id, original statement, replacement, distinguishing input, expected original output
 SITES = [
-    ("M01", "scaled = y // 10", "scaled = y + 10", [1, 10], 1),
-    ("M02", "if x < 0:", "if x <= 0:", [0, 10], 0),
-    ("M03", "weight = -1", "weight = -2", [-1, 10], -1),
-    ("M04", "elif x == 0:", "elif x == 1:", [0, 10], 0),
-    ("M05", "weight = 0", "weight = 1", [0, 10], 0),
-    ("M06", "elif x == 1:", "elif x == 2:", [1, 10], 1),
-    ("M07", "weight = 1", "weight = 4", [1, 10], 1),
-    ("M08", "elif x == 2:", "elif x > 2:", [2, 10], 2),
-    ("M09", "weight = 2", "weight = 5", [2, 10], 2),
-    ("M10", "weight = 3", "weight = 6", [3, 10], 3),
-    ("M11", "result = weight * scaled", "result = weight + scaled", [0, 10], 0),
-    ("M12", "return result", "return result + 1", [1, 10], 1),
+    ("total = 0", "total = 1"),
+    ("count = 0", "count = 1"),
+    ("for weight in weights:", "for weight in weights[:-1]:"),
+    ("if weight > 5:", "if weight >= 5:"),
+    ("total += 12", "total += 13"),
+    ("total += 6", "total += 7"),
+    ("count += 1", "count += 0"),
+    ("if express:", "if not express:"),
+    ("total += 20", "total += 21"),
+    ("total += 5", "total += 6"),
+    ("discount = 0", "discount = 1"),
+    ("if count >= 3:", "if count > 3:"),
+    ("discount = 4", "discount = 5"),
+    ("subtotal = total - discount", "subtotal = total + discount"),
+    ("fee = max(subtotal, 0)", "fee = min(subtotal, 0)"),
+    ("return fee", "return fee + 1"),
 ]
-
-
 def main():
-    original = SOURCE.read_text()
+    source = (ROOT / "hw6/shipping.py").read_text()
+    out = ROOT / "hw6/mutants"
+    out.mkdir(exist_ok=True)
     records = []
-    for ident, before, after, case, expected in SITES:
-        lines = original.splitlines(keepends=True)
-        indices = [i for i, line in enumerate(lines) if line.strip() == before]
+    for i, (before, after) in enumerate(SITES, 1):
+        lines = source.splitlines(keepends=True)
+        indices = [j for j, line in enumerate(lines) if line.strip() == before]
         assert len(indices) == 1
-        index = indices[0]
-        lines[index] = lines[index].replace(before, after)
-        mutated = "".join(lines)
-        compile(mutated, ident, "exec")
-        (ROOT / f"hw6/mutants/{ident}.py").write_text(mutated)
-        records.append(dict(id=ident, line=index + 1, before=before, after=after,
-                            case=case, expected_original=expected))
-    (ROOT / "hw6/mutants/manifest.json").write_text(json.dumps(records, indent=2) + "\n")
-    print(f"Generated {len(records)} mutants from {SOURCE.name}; one statement changed each.")
-
-
+        j = indices[0]
+        lines[j] = lines[j].replace(before, after)
+        changed = "".join(lines)
+        ident = f"M{i:02d}"
+        compile(changed, ident, "exec")
+        (out / f"{ident}.py").write_text(changed)
+        records.append(dict(id=ident, line=j+1, before=before, after=after))
+    (out / "manifest.json").write_text(json.dumps(records, indent=2)+'\n')
+    print(f"Generated {len(records)} first-order mutants.")
 if __name__ == "__main__":
     main()

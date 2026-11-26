@@ -1,0 +1,17 @@
+$ python -m pytest hw2 -v -s
+
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/lzw/DEV/軟體正規/software-normalize/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/lzw/DEV/軟體正規/software-normalize
+configfile: pyproject.toml
+plugins: cov-6.3.0
+collecting ... collected 5 items
+
+hw2/test_line_coverage.py::test_line_coverage[T1] PASSED
+hw2/test_line_coverage.py::test_line_coverage[T2] PASSED
+hw2/test_line_coverage.py::test_line_coverage[T3] PASSED
+hw2/test_line_coverage.py::test_line_coverage[T4] PASSED
+hw2/test_line_coverage.py::test_line_coverage[T5] PASSED
+
+============================== 5 passed in 0.01s ===============================

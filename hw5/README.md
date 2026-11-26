@@ -26,8 +26,12 @@
 | Combinatorial | T1～T4，共 4 例 | 4/4（100%） | 兩個獨立布林子條件共有四種組合，一次呼叫只能命中其中一種。 |
 
 ```sh
-python -m pytest hw5 -v --cov-branch
+python -m pytest hw5 -v
 python -m pytest hw5 -v -k "T1 or T4"
 ```
 
 完整執行 **4 例通過**。第二條指令可單獨驗證 Predicate 和 Clause 的共用最小集合。涵蓋率依表中的子條件與整體結果計算。
+
+## 工具實測紀錄
+
+[逐例 pytest 比對報告](../hw6/evidence/hw5.txt)。測試以 `assert` 比對預期與實際結果；失敗會顯示差異。

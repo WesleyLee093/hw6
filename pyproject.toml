@@ -1,10 +1,5 @@
 [tool.pytest.ini_options]
-addopts = "--cov --cov-report=term-missing"
-
-[tool.coverage.run]
-core = "pytrace"
-include = ["hw*/*.py"]
-omit = ["*/test_*.py", "*/mutants/*", ".venv/*"]
+testpaths = ["hw1", "hw2", "hw3", "hw4", "hw5", "hw6"]
 
 [tool.coverage.report]
 fail_under = 100

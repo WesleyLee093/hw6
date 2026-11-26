@@ -16,7 +16,7 @@
 
 ## 2. 待測程式與流程
 
-函式本體有 12 行可執行敘述，包含加總商品的 `for` 迴圈，以及第 10 行含兩個子條件的 `if` 判斷。 [待測程式](https://github.com/alanlu01/software-normalize/blob/main/hw5/discount.py)
+函式本體有 12 行可執行敘述，包含加總商品的 `for` 迴圈，以及第 10 行含兩個子條件的 `if` 判斷。 [待測程式](https://github.com/WesleyLee093/hw6/blob/main/hw5/discount.py)
 
 ```python
 def checkout_with_discount(prices: list[int], is_member: bool) -> int:
@@ -69,68 +69,10 @@ flowchart TD
 
 ## 5. 工具驗證
 
-### 環境與指令
-
-實測環境為 Python 3.14.5、pytest 9.1.1、pytest-cov 7.1.0 與 coverage.py 7.16.2。從專案根目錄建立虛擬環境並安裝依賴。
+實測環境：Python 3.9.6、pytest 8.4.2。
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pytest hw5 -v -s
 ```
 
-Windows PowerShell 使用 `py -m venv .venv`，後續以 `.\.venv\Scripts\python.exe` 取代各指令中的 `python`。
-
-### HW5 完整測試
-
-```sh
-python -m pytest hw5 -v --cov-branch --color=no
-```
-
-終端輸出節錄如下。
-
-```text
-hw5/test_logical_coverage.py::test_logical_expressions[T1] PASSED        [ 25%]
-hw5/test_logical_coverage.py::test_logical_expressions[T2] PASSED        [ 50%]
-hw5/test_logical_coverage.py::test_logical_expressions[T3] PASSED        [ 75%]
-hw5/test_logical_coverage.py::test_logical_expressions[T4] PASSED        [100%]
-
-Name              Stmts   Miss Branch BrPart  Cover   Missing
--------------------------------------------------------------
-hw5/discount.py      13      0      4      0   100%
--------------------------------------------------------------
-TOTAL                13      0      4      0   100%
-Required test coverage of 100.0% reached. Total coverage: 100.00%
-============================== 4 passed in 0.03s ===============================
-```
-
-### Predicate 與 Clause 的共用最小集合
-
-```sh
-python -m pytest hw5 -v --cov-branch -k "T1 or T4" --color=no
-```
-
-終端輸出節錄如下。
-
-```text
-hw5/test_logical_coverage.py::test_logical_expressions[T1] PASSED        [ 50%]
-hw5/test_logical_coverage.py::test_logical_expressions[T4] PASSED        [100%]
-
-Name              Stmts   Miss Branch BrPart  Cover   Missing
--------------------------------------------------------------
-hw5/discount.py      13      0      4      0   100%
--------------------------------------------------------------
-TOTAL                13      0      4      0   100%
-Required test coverage of 100.0% reached. Total coverage: 100.00%
-======================= 2 passed, 2 deselected in 0.03s ========================
-```
-
-完整測試 4 例皆通過，13 個程式敘述與 4 個分支出口皆有執行。只跑 T1 和 T4 時，2 例通過、2 例未選取，工具仍顯示 100%。由真值表可得 Predicate 2/2、Clause 4/4、Combinatorial 2/4（50%）。 [測試程式](https://github.com/alanlu01/software-normalize/blob/main/hw5/test_logical_coverage.py)
-
-### HTML 涵蓋率報表
-
-```sh
-python -m pytest hw4 hw5 --cov-branch --cov-report=term-missing --cov-report=html
-```
-
-合跑實測為 `12 passed`，`30` 個程式敘述、`18` 個分支出口皆有執行。開啟 `htmlcov/index.html` 後，點選待測檔案可查看逐行標色。終端的 `Missing` 欄列出漏測的行或分支。
+[逐例工具比對報告](../hw6/evidence/hw5.txt)。以 pytest 的 assert 比對正確結果及實際結果；無效輸入同時比對例外型別與訊息。此作業的指定目標涵蓋率依前述案例分析計算，工具 Line Coverage 僅展示於作業一。

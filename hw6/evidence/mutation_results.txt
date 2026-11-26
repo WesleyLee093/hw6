@@ -1,19 +1,34 @@
-ID    line    input       original   mutant    result
------------------------------------------------------------------
-M01   4       (1, 10)     1          20        KILLED
-M02   5       (0, 10)     0          -1        KILLED
-M03   6       (-1, 10)    -1         -2        KILLED
-M04   7       (0, 10)     0          3         KILLED
-M05   8       (0, 10)     0          1         KILLED
-M06   9       (1, 10)     1          3         KILLED
-M07   10      (1, 10)     1          4         KILLED
-M08   11      (2, 10)     2          3         KILLED
-M09   12      (2, 10)     2          5         KILLED
-M10   14      (3, 10)     3          6         KILLED
-M11   15      (0, 10)     0          1         KILLED
-M12   16      (1, 10)     1          2         KILLED
-
-Generated: 12  |  Killed: 12  |  Survived: 0
-Invalid: 0  |  Equivalent among these 12: 0
-Mutation score: 12 / 12 = 100%
-Each mutant changes one statement in the ORIGINAL function_xy.py.
+ID | Case | Input | Expected | Original | Mutant | Killed
+M01 | T1 | [5, 6, 1], True | 40 | 40 | 41 | True
+M01 | T2 | [2, 6], False | 23 | 23 | 24 | True
+M02 | T1 | [5, 6, 1], True | 40 | 40 | 40 | False
+M02 | T2 | [2, 6], False | 23 | 23 | 19 | True
+M03 | T1 | [5, 6, 1], True | 40 | 40 | 38 | True
+M03 | T2 | [2, 6], False | 23 | 23 | 11 | True
+M04 | T1 | [5, 6, 1], True | 40 | 40 | 46 | True
+M04 | T2 | [2, 6], False | 23 | 23 | 23 | False
+M05 | T1 | [5, 6, 1], True | 40 | 40 | 41 | True
+M05 | T2 | [2, 6], False | 23 | 23 | 24 | True
+M06 | T1 | [5, 6, 1], True | 40 | 40 | 42 | True
+M06 | T2 | [2, 6], False | 23 | 23 | 24 | True
+M07 | T1 | [5, 6, 1], True | 40 | 40 | 44 | True
+M07 | T2 | [2, 6], False | 23 | 23 | 23 | False
+M08 | T1 | [5, 6, 1], True | 40 | 40 | 25 | True
+M08 | T2 | [2, 6], False | 23 | 23 | 38 | True
+M09 | T1 | [5, 6, 1], True | 40 | 40 | 41 | True
+M09 | T2 | [2, 6], False | 23 | 23 | 23 | False
+M10 | T1 | [5, 6, 1], True | 40 | 40 | 40 | False
+M10 | T2 | [2, 6], False | 23 | 23 | 24 | True
+M11 | T1 | [5, 6, 1], True | 40 | 40 | 40 | False
+M11 | T2 | [2, 6], False | 23 | 23 | 22 | True
+M12 | T1 | [5, 6, 1], True | 40 | 40 | 44 | True
+M12 | T2 | [2, 6], False | 23 | 23 | 23 | False
+M13 | T1 | [5, 6, 1], True | 40 | 40 | 39 | True
+M13 | T2 | [2, 6], False | 23 | 23 | 23 | False
+M14 | T1 | [5, 6, 1], True | 40 | 40 | 48 | True
+M14 | T2 | [2, 6], False | 23 | 23 | 23 | False
+M15 | T1 | [5, 6, 1], True | 40 | 40 | 0 | True
+M15 | T2 | [2, 6], False | 23 | 23 | 0 | True
+M16 | T1 | [5, 6, 1], True | 40 | 40 | 41 | True
+M16 | T2 | [2, 6], False | 23 | 23 | 24 | True
+Generated=16; Valid=16; Killed=16; Survived=0; Equivalent=0; Mutation score=100%

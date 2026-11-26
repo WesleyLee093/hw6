@@ -1,40 +1,36 @@
-# 軟體正規方法小組作業
+# 軟體測試作業：符合指定格式的修正版
 
-**最新 HW6 完整作業：** [PDF 含截圖](hw6/HW6_完整作業報告.pdf) · [Word 含截圖](hw6/HW6_完整作業報告.docx) · [線上案例報告](hw6/REPORT.md)
+[作業六完整報告](hw6/REPORT.md) · [全部作業規定核對](REPORT.md)
 
-- 程式語言為 Python。驗證環境為 Python 3.14.5。
-- 單元測試使用 pytest，行與分支涵蓋率使用 pytest-cov（coverage.py）。
-- [報告用 Markdown](REPORT.md)包含工具介紹、各作業結果、示範流程與使用心得。
+以新的包裹分類與運費情境取代不符合行數／迴圈要求的舊例子。每份作業附輸入、預期值、實際結果、測試目標分析與最少案例數依據。
 
-| 作業 | 測試目標與結果 |
-| --- | --- |
-| [HW1 選擇語言與工具](hw1/README.md) | 工具介紹、功能說明及 4 例 Line Coverage 示範。 |
-| [HW2 Line Coverage](hw2/README.md) | 5 例，16/16 行（100%）。 |
-| [HW3 Graph Coverage](hw3/README.md) | Edge 1 例（13/13）、Edge-Pair 3 例（15/15）、Path 3 例（3/3），均為 100%。 |
-| [HW4 Stress Testing Coverage](hw4/README.md) | 8 例，10/10 個有效極值與無效類別目標（100%）。[單項報告與流程圖](hw4/REPORT.md) |
-| [HW5 Logical Expressions Coverage](hw5/README.md) | Predicate 2 例（2/2）、Clause 2 例（4/4）、Combinatorial 4 例（4/4），均為 100%。[單項報告與流程圖](hw5/REPORT.md) |
-| [HW6 Input Domain 與 Mutation Testing](hw6/README.md) | 課程 4／36 例；F 分類 5 例、組合 15 例及補充 30 項；12 個變異全部被殺死。[完整報告](hw6/REPORT.md) |
+| 作業 | function 本體指令數 | 判斷／迴圈 | 最少案例與指定目標涵蓋率 |
+| --- | ---: | --- | --- |
+| [HW1 包裹分類](hw1/README.md) | 16 | if／for | Line：5 例，17/17 = 100%（工具實測） |
+| [HW2 三角形分類](hw2/README.md) | 15 | if／for | Line：5 例，16/16 = 100%（路徑分析） |
+| [HW3 健走集點](hw3/README.md) | 12 | if／for | Edge：1 例 13/13；可行 Edge-Pair：3 例 15/15；Path：3 例 3/3 |
+| [HW4 購物車極值](hw4/README.md) | 16 | if／for | 有效極值／無效類別：8 例，10/10 = 100% |
+| [HW5 會員折扣](hw5/README.md) | 12 | if／for | Predicate：2 例 2/2；Clause：2 例 4/4；Combinatorial：4 例 4/4 |
+| [HW6 包裹運費](hw6/REPORT.md) | 16 | if／for | Mutation：2 例，16/16 = 100%；補充分類 2 例、組合 8 例 |
 
-## HW2 與 HW3 修正紀錄
+只有作業一展示測試工具 Line Coverage 與未測行號。其他作業以各自測試準則計算，不能把 pytest 的通過比例當作準則涵蓋率。HW3 不可行邊對的處理已於該報告明列。
 
-- HW2 原本沿用 8 行且沒有迴圈的三角形示範。現在使用自己的三角形分類函式，逐邊檢查並收集不同邊長，函式本體有 15 行可執行敘述。Line Coverage 的最少案例數更新為 5。
-- HW3 原本的函式只有 7 行，報告把實際位於迴圈內的獎勵判斷寫在迴圈外。現在把基本點數和獎勵分開計算，函式本體有 12 行可執行敘述，並依實際路徑更新 Edge、Edge-Pair 和 Path 的分析。
-
-## 安裝與執行
+## 安裝與重現
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -v --cov-branch
+python -m pytest -v
+python -m pytest hw1 -v --cov=hw1.parcel --cov-report=term-missing
+python tools/generate_mutants.py
+python tools/collect_hw6_evidence.py
 ```
 
-Windows PowerShell 可用 `py -m venv .venv` 建立環境，再用 `.\.venv\Scripts\python.exe` 執行安裝與測試指令。
+Windows 可用 `.venv\Scripts\python.exe` 取代 python。
+實測 Python 3.9.6、pytest 8.4.2、pytest-cov 6.3.0、coverage.py 7.10.7；全專案 **56 項檢查通過**，其中 HW6 為 31 項。
+[全部測試原始輸出](hw6/evidence/all_tests.txt)；各作業逐例比對報告在 [evidence](hw6/evidence/)。
 
-`pytest` 會自動顯示涵蓋率與遺漏行號，並檢查 100% 門檻。可加上 `--cov-report=html` 產生有逐行標色的 `htmlcov/index.html`。各作業指定的涵蓋率依各自的案例表與分析計算。
+最少案例數指每個測試目標需要的不同輸入數，與包含重複執行、變異檢查及設計檢查的 pytest 項目數不同。
 
-## HW6 最新完整作業
-
-第 5 題兩組輸入領域與第 6 題變異測試已完成。[PDF 含截圖](hw6/HW6_完整作業報告.pdf) · [Word 含截圖](hw6/HW6_完整作業報告.docx) · [完整案例報告](hw6/REPORT.md)
-
-本次 Python 3.9.6 使用 [相容套件清單](hw6/requirements-py39.txt)，HW6 共 105 項、全專案共 129 項通過。全專案 92/92 行、52/52 分支出口皆 100%。
+舊版 PDF、Word、截圖與程式已保留於 [archive](archive/README.md)，僅供歷史參考；新版繳交內容以本頁連結的 Markdown 報告為準。

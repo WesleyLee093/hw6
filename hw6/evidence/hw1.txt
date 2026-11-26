@@ -1,0 +1,32 @@
+$ python -m pytest hw1 -v -s --cov=hw1.parcel --cov-report=term-missing --cov-report=json:hw6/evidence/hw1_coverage.json
+
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/lzw/DEV/軟體正規/software-normalize/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/lzw/DEV/軟體正規/software-normalize
+configfile: pyproject.toml
+plugins: cov-6.3.0
+collecting ... collected 5 items
+
+hw1/test_parcel.py::test_classify_batch[T1] T1: input=[], expected=empty, actual=empty
+PASSED
+hw1/test_parcel.py::test_classify_batch[T2] T2: input=[0], expected=invalid, actual=invalid
+PASSED
+hw1/test_parcel.py::test_classify_batch[T3] T3: input=[11, 10], expected=overweight, actual=overweight
+PASSED
+hw1/test_parcel.py::test_classify_batch[T4] T4: input=[6], expected=heavy, actual=heavy
+PASSED
+hw1/test_parcel.py::test_classify_batch[T5] T5: input=[2, 3], expected=standard, actual=standard
+PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.9.6-final-0 ________________
+
+Name            Stmts   Miss  Cover   Missing
+---------------------------------------------
+hw1/parcel.py      17      0   100%
+---------------------------------------------
+TOTAL              17      0   100%
+Coverage JSON written to file hw6/evidence/hw1_coverage.json
+Required test coverage of 100.0% reached. Total coverage: 100.00%
+============================== 5 passed in 0.03s ===============================

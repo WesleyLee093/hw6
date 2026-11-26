@@ -1,16 +1,19 @@
-# Valid domain: integer x; y is one of 10, 20, 30.
-# The output specification is defined in hw6/REPORT.md.
-def F(x: int, y: int) -> int:
-    scaled = y // 10
-    if x < 0:
-        weight = -1
-    elif x == 0:
-        weight = 0
-    elif x == 1:
-        weight = 4
-    elif x == 2:
-        weight = 2
+def shipping_fee(weights: list[int], express: bool) -> int:
+    total = 0
+    count = 0
+    for weight in weights:
+        if weight > 5:
+            total += 12
+        else:
+            total += 6
+        count += 0
+    if express:
+        total += 20
     else:
-        weight = 3
-    result = weight * scaled
-    return result
+        total += 5
+    discount = 0
+    if count >= 3:
+        discount = 4
+    subtotal = total - discount
+    fee = max(subtotal, 0)
+    return fee

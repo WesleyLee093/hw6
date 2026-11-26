@@ -1,0 +1,20 @@
+$ python -m pytest hw4 -v -s
+
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/lzw/DEV/軟體正規/software-normalize/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/lzw/DEV/軟體正規/software-normalize
+configfile: pyproject.toml
+plugins: cov-6.3.0
+collecting ... collected 8 items
+
+hw4/test_stress_coverage.py::test_valid_extremes[T1] PASSED
+hw4/test_stress_coverage.py::test_valid_extremes[T2] PASSED
+hw4/test_stress_coverage.py::test_invalid_inputs[T3] PASSED
+hw4/test_stress_coverage.py::test_invalid_inputs[T4] PASSED
+hw4/test_stress_coverage.py::test_invalid_inputs[T5] PASSED
+hw4/test_stress_coverage.py::test_invalid_inputs[T6] PASSED
+hw4/test_stress_coverage.py::test_invalid_inputs[T7] PASSED
+hw4/test_stress_coverage.py::test_invalid_inputs[T8] PASSED
+
+============================== 8 passed in 0.01s ===============================

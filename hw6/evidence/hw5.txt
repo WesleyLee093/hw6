@@ -1,0 +1,16 @@
+$ python -m pytest hw5 -v -s
+
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/lzw/DEV/軟體正規/software-normalize/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/lzw/DEV/軟體正規/software-normalize
+configfile: pyproject.toml
+plugins: cov-6.3.0
+collecting ... collected 4 items
+
+hw5/test_logical_coverage.py::test_logical_expressions[T1] PASSED
+hw5/test_logical_coverage.py::test_logical_expressions[T2] PASSED
+hw5/test_logical_coverage.py::test_logical_expressions[T3] PASSED
+hw5/test_logical_coverage.py::test_logical_expressions[T4] PASSED
+
+============================== 4 passed in 0.01s ===============================
